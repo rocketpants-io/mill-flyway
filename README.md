@@ -17,7 +17,7 @@ github.password=<your-github-pat-with-read:packages>
 Or pass credentials via the `COURSIER_CREDENTIALS` environment variable:
 
 ```bash
-export COURSIER_CREDENTIALS="maven.pkg.github.com=<your-github-username>:<your-github-pat>"
+export COURSIER_CREDENTIALS="maven.pkg.github.com <your-github-username>:<your-github-pat>"
 ```
 
 ### 2. Add the plugin to `build.mill`
