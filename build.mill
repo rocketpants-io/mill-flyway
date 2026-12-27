@@ -3,12 +3,12 @@ package build
 import mill.*, scalalib.*, publish.*
 
 object `package` extends ScalaModule, PublishModule {
-  def millVersion = "1.1.2"
-  def scalaVersion = "3.8.1"
+  def millVersion = "1.4.2"
+  def scalaVersion = "3.9.0"
   def platformSuffix = "_mill1"
   def artifactName = "mill-flyway"
 
-  def publishVersion = sys.env.get("PUBLISH_VERSION").filter(_.nonEmpty).getOrElse("0.1.0")
+  def publishVersion = sys.env.get("PUBLISH_VERSION").filter(_.nonEmpty).getOrElse("0.2.0")
 
   def compileMvnDeps = Seq(
     mvn"com.lihaoyi::mill-libs:$millVersion"

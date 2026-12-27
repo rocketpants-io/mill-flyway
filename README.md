@@ -24,7 +24,7 @@ export COURSIER_CREDENTIALS="maven.pkg.github.com <your-github-username>:<your-g
 
 ```scala
 //| repositories: ["https://maven.pkg.github.com/rocketpants-io/mill-flyway"]
-//| mvnDeps: ["io.rocketpants::mill-flyway::0.1.0"]
+//| mvnDeps: ["io.rocketpants::mill-flyway::0.2.0"]
 
 package build
 
