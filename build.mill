@@ -1,0 +1,32 @@
+package build
+
+import mill.*, scalalib.*, publish.*
+
+object `package` extends ScalaModule, PublishModule {
+  def millVersion = "1.1.2"
+  def scalaVersion = "3.8.1"
+  def platformSuffix = "_mill1"
+  def artifactName = "mill-flyway"
+
+  def publishVersion = sys.env.get("PUBLISH_VERSION").filter(_.nonEmpty).getOrElse("0.1.0")
+
+  def compileMvnDeps = Seq(
+    mvn"com.lihaoyi::mill-libs:$millVersion"
+  )
+
+  def mvnDeps = Seq(
+    mvn"org.flywaydb:flyway-core:11.0.0",
+    mvn"org.flywaydb:flyway-database-postgresql:11.0.0"
+  )
+
+  def pomSettings = PomSettings(
+    description = "Mill plugin for Flyway database migrations",
+    organization = "io.rocketpants",
+    url = "https://github.com/rocketpants-io/mill-flyway",
+    licenses = Seq(License.MIT),
+    versionControl = VersionControl.github("rocketpants-io", "mill-flyway"),
+    developers = Seq(
+      Developer("ryneflood", "Ryne Flood", "https://github.com/ryneflood")
+    )
+  )
+}
